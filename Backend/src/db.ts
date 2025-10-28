@@ -1,13 +1,11 @@
-import mongoose from "mongoose";
-import { MONGO_URL } from "./config";
+import {Pool} from 'pg';
+import { PostgresUrl } from './config';
 
-export const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(MONGO_URL);
-    console.log(`MongoDB Connected`);
-  }
-  catch (err) {
-    console.log(`DB connection Fail`);
-    process.exit(1)
-  }
-}
+const poolClient = new Pool({
+  connectionString : PostgresUrl,
+});
+poolClient.on('connect' ,async()=>{
+  await poolClient.query(`SET TIMEZONE TO 'UTC'`);
+})
+export default poolClient;
+

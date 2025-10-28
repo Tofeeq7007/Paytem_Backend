@@ -1,7 +1,7 @@
 import express from 'express';
 import { PORT } from './config';
-import { connectDB } from './db';
 import { mainRouter } from './routes';
+import { initDB } from './models/setup';
 
 declare global {
     namespace Express{
@@ -13,7 +13,17 @@ declare global {
 const app  = express();
 app.use(express.json());
 
-connectDB();
+async function connectToDb(){
+    try{
+        await initDB();
+        console.log("Connected to DB");
+    }catch(err){
+        throw new Error(`Error connecting to db ${err}`)
+    }
+}
+
+connectToDb();
+
 
 app.use('/api/v1', mainRouter);
 app.get('/', (req, res) => {

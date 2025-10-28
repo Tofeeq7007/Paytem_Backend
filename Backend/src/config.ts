@@ -4,3 +4,4 @@ dotenv.config();
 export const PORT= process.env.PORT || 3001;
 export const MONGO_URL =process.env.MONGO_URL as string;
 export const JWT_SECRET = "ApnaGameover" ;
+export const PostgresUrl = process.env.PostgresUrl as string;

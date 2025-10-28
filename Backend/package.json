@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "build": "tsc -b",
-    "dev": " tsc -b && node dist/index.js"
+    "dev": " tsc -b && copy src\\models\\usermodel.sql dist\\models\\ && node dist/index.js"
   },
   "keywords": [],
   "author": "",
@@ -19,9 +19,11 @@
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.19.1",
+    "pg": "^8.16.3",
     "zod": "^4.1.12"
   },
   "devDependencies": {
-    "@types/bcrypt": "^6.0.0"
+    "@types/bcrypt": "^6.0.0",
+    "@types/pg": "^8.15.5"
   }
 }
